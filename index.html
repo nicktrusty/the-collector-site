@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Collector: catch real cars in the wild</title>
+<meta name="description" content="Spot a car on the street, snap it, and add it to your garage. AI checks the photo is real and yours, names the car, and scores its rarity. Climb the leaderboard.">
+<meta property="og:title" content="The Collector">
+<meta property="og:description" content="Catch real cars in the wild. Snap it, collect it, climb the board.">
+<meta property="og:image" content="img/home.jpg">
+<meta name="theme-color" content="#08070f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08070f; --panel: #14121f; --line: #2a2540; --text: #f4f2ff; --muted: #a59fc4;
+    --accent: #ff3d81; --accent-2: #ffb347; --cyan: #29e7ff;
+    --common: #9aa3ae; --uncommon: #3ecf8e; --rare: #3b9bff; --epic: #b46cff; --legendary: #f5b301;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 Inter, system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .display { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: .92; }
+  .cta {
+    display: inline-block; text-decoration: none; padding: 18px 40px;
+    font-family: var(--display); font-style: italic; font-weight: 800; font-size: 26px; text-transform: uppercase; color: #120814;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+    box-shadow: 0 0 40px rgba(255, 61, 129, .35); transition: transform .15s, filter .15s;
+  }
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .ghost { color: var(--muted); font-size: 15px; margin-left: 18px; }
+
+  /* Hero */
+  header { position: relative; overflow: hidden; min-height: min(100vh, 860px); display: flex; align-items: center;
+    background: linear-gradient(180deg, #1b0e33 0%, #5b1a5e 38%, #c9415a 62%, #ff8a4c 74%, #0d0a16 74.2%, var(--bg) 100%); }
+  .sun { position: absolute; left: 62%; top: 52%; width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle, #ffe08a 0%, #ffb347 60%, rgba(255,179,71,0) 72%);
+    background-image: linear-gradient(#ffd56a, #ff7a5c); opacity: .95; }
+  .skyline { position: absolute; left: 0; right: 0; top: calc(74% - 90px); height: 90px;
+    background:
+      linear-gradient(#150d22,#150d22) 2% 100%/7% 60% no-repeat,
+      linear-gradient(#150d22,#150d22) 11% 100%/9% 85% no-repeat,
+      linear-gradient(#150d22,#150d22) 24% 100%/6% 45% no-repeat,
+      linear-gradient(#150d22,#150d22) 33% 100%/10% 100% no-repeat,
+      linear-gradient(#150d22,#150d22) 47% 100%/5% 55% no-repeat,
+      linear-gradient(#150d22,#150d22) 56% 100%/8% 75% no-repeat,
+      linear-gradient(#150d22,#150d22) 70% 100%/6% 95% no-repeat,
+      linear-gradient(#150d22,#150d22) 80% 100%/9% 50% no-repeat,
+      linear-gradient(#150d22,#150d22) 93% 100%/7% 80% no-repeat; }
+  .grid { position: absolute; left: -50%; right: -50%; bottom: 0; top: 74%;
+    background-image: linear-gradient(rgba(41,231,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,61,129,.35) 1px, transparent 1px);
+    background-size: 60px 30px; transform: perspective(300px) rotateX(55deg); transform-origin: top; opacity: .5; }
+  .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; padding: 60px 24px; }
+  .kicker { font-family: var(--display); font-style: italic; font-weight: 800; color: var(--accent-2); letter-spacing: .35em; font-size: 28px; }
+  h1 { margin: 0; font-size: clamp(72px, 11vw, 150px);
+    background: linear-gradient(180deg, #fff 20%, #ffc4dd 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 24px rgba(255, 61, 129, .55)); }
+  .tag { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(24px, 3vw, 34px); margin: 14px 0 28px; }
+  .tag b { color: var(--cyan); font-weight: 800; }
+  .phone { width: 100%; max-width: 300px; aspect-ratio: 9/19; border-radius: 38px; border: 8px solid #1a1726; overflow: hidden; justify-self: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px var(--line), 0 0 60px rgba(41,231,255,.15); background: var(--bg); }
+  .phone.auto { aspect-ratio: auto; }
+  .phone.auto img { height: auto; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+  section { padding: 100px 0; }
+  h2 { font-size: clamp(44px, 6vw, 72px); margin: 0 0 16px; }
+  h2 .hl { color: var(--accent); }
+  .lede { color: var(--muted); max-width: 620px; font-size: 19px; margin: 0 0 48px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--cyan); padding: 28px; transform: skewX(-6deg); }
+  .step > * { transform: skewX(6deg); }
+  .step .n { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 56px; color: var(--accent-2); line-height: 1; }
+  .step h3 { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 34px; text-transform: uppercase; margin: 8px 0; }
+  .step p { color: var(--muted); margin: 0; }
+
+  .rarity { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .tier { flex: 1 1 150px; padding: 20px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+  .tier .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-weight: 600; font-size: 13px; letter-spacing: .08em; color: #0b0a12; }
+  .tier .pts { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 44px; margin-top: 8px; }
+  .tier small { color: var(--muted); display: block; }
+
+  .feature { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: center; }
+  .feature.flip { grid-template-columns: 1.2fr .8fr; }
+  .feature.flip .phone { order: 2; }
+  .feature ul { padding: 0; list-style: none; margin: 0; }
+  .feature li { padding: 14px 0 14px 34px; position: relative; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .feature li b { color: var(--text); }
+  .feature li::before { content: ""; position: absolute; left: 0; top: 22px; width: 18px; height: 8px; background: linear-gradient(100deg, var(--accent), var(--accent-2)); transform: skewX(-20deg); }
+
+  .final { text-align: center; background: radial-gradient(70% 80% at 50% 100%, rgba(255,61,129,.25), transparent 70%); }
+  .final .lede { margin: 0 auto 36px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 820px) {
+    .hero, .feature, .feature.flip { grid-template-columns: 1fr; }
+    .feature.flip .phone { order: 0; }
+    .hero .phone { max-width: 240px; }
+    .steps { grid-template-columns: 1fr; }
+    .sun { left: 40%; width: 220px; height: 220px; }
+    .ghost { display: block; margin: 16px 0 0; }
+    section { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sun"></div><div class="skyline"></div><div class="grid"></div>
+  <div class="wrap hero">
+    <div>
+      <div class="kicker">THE</div>
+      <h1 class="display">Collector</h1>
+      <p class="tag">Every car on the street is a catch. <b>Go collect them.</b></p>
+      <a class="cta" href="https://the-collector-bice.vercel.app/">Start collecting</a>
+      <a class="ghost" href="#how">How it works ↓</a>
+    </div>
+    <div class="phone"><img src="img/home.jpg" alt="The Collector home screen showing points, cars, garage value and the Hunt button"></div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="display">Spot it. Snap it. <span class="hl">Own it.</span></h2>
+    <p class="lede">The Collector turns every drive, walk and parking lot into a hunt. Real cars, real streets, your camera.</p>
+    <div class="steps">
+      <div class="step"><div><div class="n">01</div><h3>Hunt</h3><p>See something good? Open the camera and take the shot, right there, live.</p></div></div>
+      <div class="step"><div><div class="n">02</div><h3>Verify</h3><p>AI checks the photo is real and yours, names the make and model, and blurs plates and faces.</p></div></div>
+      <div class="step"><div><div class="n">03</div><h3>Score</h3><p>Rarer cars earn more points. Every catch goes into your garage and up the leaderboard.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="display">Rarity <span class="hl">pays</span></h2>
+    <p class="lede">A daily driver is a start. A street-parked supercar is a story. Points scale with how hard the car is to find.</p>
+    <div class="rarity">
+      <div class="tier"><span class="pill" style="background:var(--common)">COMMON</span><div class="pts">10</div><small>points</small></div>
+      <div class="tier"><span class="pill" style="background:var(--uncommon)">UNCOMMON</span><div class="pts">25</div><small>points</small></div>
+      <div class="tier"><span class="pill" style="background:var(--rare)">RARE</span><div class="pts">100</div><small>points</small></div>
+      <div class="tier"><span class="pill" style="background:var(--epic)">EPIC</span><div class="pts">400</div><small>points</small></div>
+      <div class="tier"><span class="pill" style="background:var(--legendary)">LEGENDARY</span><div class="pts">1,000</div><small>points</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap feature">
+    <div class="phone auto"><img src="img/detail.jpg" alt="A collected car with its rarity, points and estimated value"></div>
+    <div>
+      <h2 class="display">Build your <span class="hl">garage</span></h2>
+      <p class="lede">Every catch lands in your garage with its rarity, points and an estimated value, so you can see what your collection would be worth.</p>
+      <ul>
+        <li><b>Garage value.</b> Watch your virtual collection climb into seven figures.</li>
+        <li><b>Car cards.</b> Model, generation, a little backstory and when you caught it.</li>
+        <li><b>No fakes.</b> Live camera only. Screenshots, old photos and repeats don't count.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap feature flip">
+    <div class="phone auto"><img src="img/badges.jpg" alt="Brand badges earned for collecting models from the same make"></div>
+    <div>
+      <h2 class="display">Earn badges. <span class="hl">Run the board.</span></h2>
+      <p class="lede">Collect models from the same make to level up its brand badge from bronze to silver to gold. Then see where you stand.</p>
+      <ul>
+        <li><b>Brand badges.</b> Complete a make's lineup, one catch at a time.</li>
+        <li><b>Leaderboard.</b> Points decide who rules the streets.</li>
+        <li><b>Bring a rival.</b> Invite friends straight from the app.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="display">The streets are <span class="hl">open</span></h2>
+    <p class="lede">The Collector is in early testing. Make an account, add it to your home screen, and start your garage today. It's free.</p>
+    <a class="cta" href="https://the-collector-bice.vercel.app/">Create your account</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Collector</span>
+    <span>Works in your phone's browser. No app store needed.</span>
+  </div>
+</footer>
+
+</body>
+</html>
