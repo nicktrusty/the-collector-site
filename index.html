@@ -116,6 +116,47 @@
   .bhint { text-align: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
   .ios { display: inline-block; margin: 0 0 28px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--cyan); font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
   .final .cta { display: table; margin: 0 auto; }
+  .tcard-wrap { justify-self: center; width: 100%; max-width: 340px; perspective: 1400px; }
+  .tcard { position: relative; display: block; width: 100%; height: 560px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .tcard.flipped { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid var(--epic); border-radius: 22px; background: linear-gradient(180deg,#1d1a2e,#12101c); padding: 16px; box-shadow: 0 0 40px rgba(180,108,255,.35), 0 30px 80px rgba(0,0,0,.6); display: flex; flex-direction: column; }
+  .face.back { transform: rotateY(180deg); }
+  .ttop { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .ttop .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; letter-spacing: .08em; color: #0b0a12; }
+  .bchip { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--accent-2); color: #1a1206; font-weight: 700; font-size: 11px; letter-spacing: .06em; }
+  .tpts { margin-left: auto; font-family: var(--display); font-style: italic; font-size: 30px; color: var(--epic); }
+  .tphoto { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; background: #000; margin-bottom: 12px; }
+  .tphoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tstats { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 12px; }
+  .tstats div { background: #1f1c30; border-top: 2px solid var(--epic); border-radius: 8px; padding: 6px 8px; }
+  .tstats b { display: block; font-family: var(--display); font-style: italic; font-size: 20px; }
+  .tstats span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  .tfoot { margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding-top: 10px; }
+  .tfoot a { color: var(--muted); } .tflip { color: var(--epic); font-weight: 700; }
+  .tmake { color: var(--epic); font-weight: 700; letter-spacing: .14em; font-size: 13px; } .ttop i { margin-left: auto; font-family: var(--display); font-weight: 800; color: var(--muted); }
+  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 10px; }
+  .specs div { border-bottom: 1px solid var(--line); padding: 8px 0; } .specs span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; } .specs b { font-size: 15px; }
+  .fact { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--epic); background: #1f1c30; border-radius: 8px; font-size: 14px; }
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .set { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .set.done { border-color: var(--uncommon); box-shadow: 0 0 24px rgba(62,207,142,.18); }
+  .sname { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1.05; }
+  .sdesc { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+  .sbar { height: 6px; border-radius: 3px; background: #2a2540; overflow: hidden; } .sbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .set.done .sbar i { background: var(--uncommon); }
+  .sfoot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); } .sfoot b { color: var(--uncommon); }
+  .streak { float: right; font-family: var(--display); font-style: italic; font-weight: 800; color: var(--accent-2); }
+  .bstory { color: var(--muted); font-size: 13px; margin: 2px 0 4px; }
+  .feed { justify-self: center; width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(41,231,255,.12); }
+  .feature.flip .feed { order: 2; }
+  .fitem { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .av { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-style: italic; font-weight: 800; color: #120814; }
+  .pill.sm, .bchip.sm { font-size: 9px; padding: 1px 7px; border-radius: 999px; color: #0b0a12; font-weight: 700; letter-spacing: .06em; vertical-align: 1px; }
+  .rx { display: flex; gap: 6px; margin-top: 6px; } .rx span { background: #1f1c30; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+  .map { position: relative; height: 150px; margin-top: 14px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); padding: 10px 12px;
+    background: linear-gradient(115deg, transparent 47%, #2a2540 47%, #2a2540 50%, transparent 50%), linear-gradient(25deg, transparent 60%, #221e36 60%, #221e36 62%, transparent 62%), linear-gradient(transparent 49%, #1c1930 49%, #1c1930 51%, transparent 51%) 0 0/60px 60px, linear-gradient(90deg, transparent 49%, #1c1930 49%, #1c1930 51%, transparent 51%) 0 0/60px 60px, #0d0b16; }
+  .map i { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--rare); box-shadow: 0 0 0 6px rgba(59,155,255,.25), 0 0 16px var(--rare); }
+  .map i.ep { background: var(--epic); box-shadow: 0 0 0 6px rgba(180,108,255,.25), 0 0 16px var(--epic); } .map i.lg { background: var(--legendary); box-shadow: 0 0 0 6px rgba(245,179,1,.25), 0 0 16px var(--legendary); }
   .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 
   section { padding: 100px 0; }
@@ -149,10 +190,12 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+  @media (max-width: 520px) { .sets { grid-template-columns: 1fr 1fr; } .sname { font-size: 18px; } }
   @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 820px) {
     .hero, .feature, .feature.flip { grid-template-columns: 1fr; }
-    .feature.flip .phone, .feature.flip .badgewall { order: 0; }
+    .feature.flip .phone, .feature.flip .badgewall, .feature.flip .feed { order: 0; }
+    .tcard { height: 540px; }
     .hero .phone { max-width: 240px; }
     .steps { grid-template-columns: 1fr; }
     .sun { left: 40%; width: 220px; height: 220px; }
@@ -173,7 +216,7 @@
       <a class="cta" href="https://the-collector-bice.vercel.app/">Start collecting</a>
       <a class="ghost" href="#how">How it works ↓</a>
     </div>
-    <div class="phone"><img src="img/home.jpg" alt="The Collector home screen showing points, cars, garage value and the Hunt button"></div>
+    <div class="phone auto"><img src="img/home.jpg" alt="The Collector home screen: coastal sunset header with points, cars and garage value"></div>
   </div>
 </header>
 
@@ -182,7 +225,7 @@
     <h2 class="display">Spot it. Snap it. <span class="hl">Own it.</span></h2>
     <p class="lede">The Collector turns every drive, walk and parking lot into a hunt. Real cars, real streets, your camera.</p>
     <div class="steps">
-      <div class="step"><div><div class="n">01</div><h3>Hunt</h3><p>See something good? Tap Hunt and take the shot, live, portrait or landscape.</p></div></div>
+      <div class="step"><div><div class="n">01</div><h3>Hunt</h3><p>See something good? Tap Hunt, pinch or tap 2x/3x to zoom, and take the shot live.</p></div></div>
       <div class="step"><div><div class="n">02</div><h3>Verify</h3><p>The AI referee checks it's a real car in front of you, then names the make and model.</p></div></div>
       <div class="step"><div><div class="n">03</div><h3>Reveal</h3><p>The payoff: rarity, points, value and any bounty bonus, revealed one beat at a time.</p></div></div>
       <div class="step"><div><div class="n">04</div><h3>Collect</h3><p>It lands in your garage, levels up its maker badge and moves you up the board.</p></div></div>
@@ -193,19 +236,21 @@
 <section>
   <div class="wrap feature">
     <div class="daily">
+      <div class="streak">🔥 6-day streak</div>
       <div class="dlabel">Today's roll</div>
       <div class="roll"><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
       <div class="dsub">4 of 10 catches left · refills at midnight</div>
-      <div class="bounty"><div class="dlabel">Daily bounty</div><div class="btitle">Catch a Porsche</div><div class="bpay">+150 bonus</div></div>
+      <div class="bounty"><div class="dlabel">Daily bounty</div><div class="btitle">Catch a Porsche</div><div class="bstory">Stuttgart's finest are hiding in plain sight today. Find one before midnight.</div><div class="bpay">+150 bonus</div></div>
       <div class="bounty model"><div class="dlabel">Model day</div><div class="btitle">Catch a Ford Mustang</div><div class="bpay">+100 bonus</div></div>
     </div>
     <div>
       <h2 class="display">Ten shots. <span class="hl">Make them count.</span></h2>
       <p class="lede">Like a roll of film, you get 10 catches a day. Rejected photos don't use one. Skip the tenth commuter car and save your roll for the one worth it.</p>
       <ul>
-        <li><b>Daily bounty.</b> A new maker every day, from +25 for everyday brands to +250 for exotics.</li>
+        <li><b>Daily bounty.</b> A new maker every day with a little story, paying +25 for everyday brands up to +250 for exotics.</li>
         <li><b>Model days.</b> About one day in four, the bounty is a specific car, like a Ford Mustang, and pays more.</li>
         <li><b>Stacks on top.</b> Your first match of the day earns the bonus plus its normal points, and the reveal shows both.</li>
+        <li><b>Spotter streaks.</b> Catch at least one car a day to keep your streak alive.</li>
       </ul>
     </div>
   </div>
@@ -227,27 +272,46 @@
 
 <section>
   <div class="wrap feature">
-    <div class="phone card">
-      <img class="shot" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg/1280px-Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg" alt="A black Porsche 911 GT3 RS photographed on the street">
-      <div class="cbody">
-        <span class="pill" style="background:var(--epic)">EPIC</span>
-        <div class="cname">Porsche 911 GT3 RS</div>
-        <div class="cgen">992</div>
-        <div class="cstats"><div><b>+400</b><span>points</span></div><div><b>$340K</b><span>est. value</span></div></div>
-        <p>Track-bred 911 with a wing you can see from a block away. A rare street find.</p>
-        <small>Collected Dec 9, 2026, 3:41 PM</small>
-      </div>
-      <a class="credit" href="https://commons.wikimedia.org/wiki/File:Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg">Photo: Daniel Lu, CC BY-SA 4.0</a>
+    <div class="tcard-wrap">
+      <button class="tcard" type="button" aria-label="Trading card. Tap to flip." onclick="this.classList.toggle('flipped')">
+        <div class="face front">
+          <div class="ttop"><span class="pill" style="background:var(--epic)">EPIC</span><span class="bchip">◎ BOUNTY +150</span><b class="tpts">+550</b></div>
+          <div class="tphoto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg/1280px-Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg" alt="A black Porsche 911 GT3 RS photographed on the street"></div>
+          <div class="cname">Porsche 911 GT3 RS</div><div class="cgen">992</div>
+          <div class="tstats"><div><b>$340K</b><span>value</span></div><div><b>+400</b><span>car points</span></div><div><b>+150</b><span>bounty</span></div><div><b>5.1</b><span>rarity</span></div></div>
+          <div class="tfoot"><span>Caught Dec 9, 2026</span><span class="tflip">Tap to flip ↻</span></div>
+        </div>
+        <div class="face back">
+          <div class="ttop"><span class="tmake">PORSCHE</span><i>2022–present</i></div>
+          <div class="cname">911 GT3 RS</div><div class="cgen">2-door coupe · Germany</div>
+          <div class="specs">
+            <div><span>Engine</span><b>4.0L flat-6</b></div><div><span>Power</span><b>518 hp</b></div>
+            <div><span>0-60 mph</span><b>3.0 s</b></div><div><span>Top speed</span><b>184 mph</b></div>
+            <div><span>Drive</span><b>RWD, 7-speed PDK</b></div><div><span>MSRP new</span><b>$242K</b></div>
+          </div>
+          <div class="fact">The first Porsche road car with a rear wing that sits higher than its roof.</div>
+          <div class="tfoot"><a href="https://commons.wikimedia.org/wiki/File:Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg" onclick="event.stopPropagation()">Photo: Daniel Lu, CC BY-SA 4.0</a><span class="tflip">↻</span></div>
+        </div>
+      </button>
     </div>
     <div>
-      <h2 class="display">Build your <span class="hl">garage</span></h2>
-      <p class="lede">Every catch lands in your garage with its rarity, points and an estimated value, so you can see what your collection would be worth.</p>
+      <h2 class="display">Every catch is a <span class="hl">trading card</span></h2>
+      <p class="lede">Your garage is a deck. Tap a card to flip it: game stats on the front, real specs and a reference photo matched to that exact generation on the back. Go ahead, tap the card.</p>
       <ul>
         <li><b>Garage value.</b> One of each model counts toward your total. Watch it climb into seven figures.</li>
-        <li><b>Car cards.</b> Model, generation, a little backstory and when you caught it.</li>
+        <li><b>Bounty marker.</b> Bonused catches wear a bounty chip and show the split, like 400 + 150.</li>
+        <li><b>Sort and filter.</b> Rarest first, or tap a maker badge to see just that maker.</li>
         <li><b>Repeats.</b> Catch a model you already have and it earns 10% of the points. Go find something new.</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="display">Complete the <span class="hl">sets</span></h2>
+    <p class="lede">Eleven themed collections, from the German Trinity to The Italian Job. Catch one of each and the set pays a bonus on top of everything else.</p>
+    <div class="sets"><div class="set"><div class="sname">German Trinity</div><div class="sdesc">Mercedes, BMW, Audi</div><div class="sbar"><i style="width:66%"></i></div><div class="sfoot"><span>2/3</span><b>+150</b></div></div><div class="set"><div class="sname">Pony Cars</div><div class="sdesc">Mustang, Camaro, Challenger</div><div class="sbar"><i style="width:33%"></i></div><div class="sfoot"><span>1/3</span><b>+200</b></div></div><div class="set done"><div class="sname">Japan's Big Three</div><div class="sdesc">Toyota, Honda, Nissan</div><div class="sbar"><i style="width:100%"></i></div><div class="sfoot"><span>Complete ✓</span><b>+75</b></div></div><div class="set"><div class="sname">Detroit Three</div><div class="sdesc">One from each giant</div><div class="sbar"><i style="width:66%"></i></div><div class="sfoot"><span>2/3</span><b>+75</b></div></div><div class="set"><div class="sname">Electric Avenue</div><div class="sdesc">The EV-only makers</div><div class="sbar"><i style="width:25%"></i></div><div class="sfoot"><span>1/4</span><b>+250</b></div></div><div class="set"><div class="sname">Off-Road Legends</div><div class="sdesc">Built for the dirt</div><div class="sbar"><i style="width:0%"></i></div><div class="sfoot"><span>0/4</span><b>+200</b></div></div><div class="set"><div class="sname">The Italian Job</div><div class="sdesc">Four Italian badges</div><div class="sbar"><i style="width:25%"></i></div><div class="sfoot"><span>1/4</span><b>+500</b></div></div><div class="set"><div class="sname">British Invasion</div><div class="sdesc">Tea and horsepower</div><div class="sbar"><i style="width:25%"></i></div><div class="sfoot"><span>1/4</span><b>+250</b></div></div><div class="set"><div class="sname">Luxury Row</div><div class="sdesc">Non-German luxury</div><div class="sbar"><i style="width:0%"></i></div><div class="sfoot"><span>0/4</span><b>+150</b></div></div><div class="set"><div class="sname">Truck Stop</div><div class="sdesc">Best-selling pickups</div><div class="sbar"><i style="width:50%"></i></div><div class="sfoot"><span>2/4</span><b>+150</b></div></div><div class="set"><div class="sname">Weekend Toys</div><div class="sdesc">Garage-queen sports cars</div><div class="sbar"><i style="width:0%"></i></div><div class="sfoot"><span>0/4</span><b>+200</b></div></div></div>
   </div>
 </section>
 
@@ -291,11 +355,32 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap feature flip">
+    <div>
+      <h2 class="display">Hunt with your <span class="hl">crew</span></h2>
+      <p class="lede">See what your friends are catching as it happens, and where the good stuff turns up.</p>
+      <ul>
+        <li><b>Friends feed.</b> Every catch from your crew, with 🔥 👀 🏆 reactions.</li>
+        <li><b>Rare sightings map.</b> Opt in and your rare-or-better catches show up at neighborhood level, never your exact spot.</li>
+        <li><b>Your profile.</b> Pick your player name, track career stats and manage privacy.</li>
+      </ul>
+    </div>
+    <div class="feed">
+      <div class="dlabel">Friends feed</div>
+      <div class="fitem"><span class="av" style="background:linear-gradient(135deg,#ff3d81,#ffb347)">G</span><div><b>GT3Gabi</b> caught a <b>Ferrari Roma</b> <span class="pill sm" style="background:var(--rare)">RARE</span><div class="rx"><span>🔥 4</span><span>👀 2</span><span>🏆 1</span></div></div></div>
+      <div class="fitem"><span class="av" style="background:linear-gradient(135deg,#29e7ff,#b46cff)">M</span><div><b>MidtownSpotter</b> completed <b>Pony Cars</b> <span class="bpay">+200</span><div class="rx"><span>🔥 6</span><span>🏆 3</span></div></div></div>
+      <div class="fitem"><span class="av" style="background:linear-gradient(135deg,#3ecf8e,#29e7ff)">R</span><div><b>RoadRunnerRay</b> caught a <b>Ford Mustang</b> <span class="bchip sm">◎ BOUNTY</span><div class="rx"><span>👀 1</span></div></div></div>
+      <div class="map"><div class="dlabel">Rare sightings nearby</div><i style="left:22%;top:38%" class="ep"></i><i style="left:61%;top:30%"></i><i style="left:47%;top:66%" class="lg"></i><i style="left:78%;top:58%"></i></div>
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <h2 class="display">The streets are <span class="hl">open</span></h2>
-    <p class="lede">The Collector is in early testing. Play free in your phone's browser today and add it to your home screen.</p>
-    <div class="ios">Coming to iPhone · TestFlight beta soon</div>
+    <p class="lede">The Collector is in early testing. Play free in your phone's browser today, on your laptop, or on iPhone through the TestFlight beta.</p>
+    <div class="ios">iPhone beta now on TestFlight</div>
     <a class="cta" href="https://the-collector-bice.vercel.app/">Create your account</a>
   </div>
 </section>
