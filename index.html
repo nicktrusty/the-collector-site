@@ -66,6 +66,19 @@
     box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px var(--line), 0 0 60px rgba(41,231,255,.15); background: var(--bg); }
   .phone.auto { aspect-ratio: auto; }
   .phone.auto img { height: auto; }
+  .phone.card { aspect-ratio: auto; position: relative; }
+  .phone.card .shot { height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: center; border-radius: 0 0 16px 16px; }
+  .cbody { padding: 16px 18px 40px; }
+  .cbody .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 11px; letter-spacing: .08em; color: #0b0a12; }
+  .cname { font-family: var(--display); font-style: italic; font-weight: 800; font-size: 30px; text-transform: uppercase; line-height: 1; margin-top: 8px; }
+  .cgen { color: var(--muted); font-size: 14px; margin: 4px 0 12px; }
+  .cstats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cstats div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--panel); }
+  .cstats b { display: block; font-family: var(--display); font-style: italic; font-size: 26px; }
+  .cstats span { color: var(--muted); font-size: 12px; }
+  .cbody p { color: var(--muted); font-size: 14px; margin: 12px 0 6px; }
+  .cbody small { color: var(--muted); font-size: 11px; }
+  .credit { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 10px; color: #6f6990; text-decoration: none; }
   .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 
   section { padding: 100px 0; }
@@ -154,7 +167,18 @@
 
 <section>
   <div class="wrap feature">
-    <div class="phone auto"><img src="img/detail.jpg" alt="A collected car with its rarity, points and estimated value"></div>
+    <div class="phone card">
+      <img class="shot" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg/1280px-Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg" alt="A black Porsche 911 GT3 RS photographed on the street">
+      <div class="cbody">
+        <span class="pill" style="background:var(--epic)">EPIC</span>
+        <div class="cname">Porsche 911 GT3 RS</div>
+        <div class="cgen">992</div>
+        <div class="cstats"><div><b>+400</b><span>points</span></div><div><b>$340K</b><span>est. value</span></div></div>
+        <p>Track-bred 911 with a wing you can see from a block away. A rare street find.</p>
+        <small>Collected Dec 9, 2026, 3:41 PM</small>
+      </div>
+      <a class="credit" href="https://commons.wikimedia.org/wiki/File:Black_Porsche_992_GT3_RS_in_Los_Gatos_dllu.jpg">Photo: Daniel Lu, CC BY-SA 4.0</a>
+    </div>
     <div>
       <h2 class="display">Build your <span class="hl">garage</span></h2>
       <p class="lede">Every catch lands in your garage with its rarity, points and an estimated value, so you can see what your collection would be worth.</p>
