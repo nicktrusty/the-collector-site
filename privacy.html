@@ -19,7 +19,7 @@
 <main>
 <p><a href="./">← The Collector</a></p>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated December 10, 2026</p>
+<p class="muted">Last updated December 11, 2026</p>
 
 <p>The Collector is a game where you photograph cars you spot and collect them in a garage. This page explains what the app collects, why, who it is shared with, and how to delete it.</p>
 
@@ -27,16 +27,20 @@
 <ul>
   <li><strong>Account details:</strong> your email address, a password (stored only as a secure hash by our sign-in provider), and the display name you choose.</li>
   <li><strong>Car photos you take in the app</strong>, plus what our AI identifies about each car (make, model, rarity, estimated value) and your points.</li>
-  <li><strong>Friends:</strong> who you've added or invited.</li>
+  <li><strong>Friends:</strong> who you've added or invited, and reactions you leave on friends' catches.</li>
+  <li><strong>Approximate location, only if you turn on "Share my rare spots":</strong> when you catch a rare or rarer car, the app rounds your position to roughly a 1 km area on your phone, adds a little random offset, and sends only that. It appears as a pin on the sightings map. Your precise location never leaves your phone, and nothing is sent if the setting is off.</li>
   <li><strong>Basic technical data</strong> needed to run the service, such as when a photo was taken and server logs.</li>
 </ul>
-<p>We don't collect your location, contacts, or advertising identifiers, we don't track you across other apps or websites, and there are no ads.</p>
+<p>Apart from the optional approximate location above, we don't collect your location, and we don't collect contacts or advertising identifiers; we don't track you across other apps or websites, and there are no ads.</p>
 
 <h2>How photos are handled</h2>
 <p>When you take a photo, it is sent to our server and to our AI provider (Anthropic) to check that it is a real, freshly taken photo of a car, identify the car, and find license plates and faces. Plates and faces are blurred before the photo is saved. Anthropic processes photos to provide this service and does not use them to train its models. Saved photos are stored with a link that isn't listed publicly, and can be seen by other players where the app shows your garage or catches.</p>
 
 <h2>What other players can see</h2>
-<p>Your display name, points and leaderboard position are visible to other players. Your email address is never shown.</p>
+<p>Your display name, level, points and leaderboard position are visible to other players. Friends can see your recent catches. If you share rare spots, the approximate area appears on the sightings map. Your email address is never shown.</p>
+
+<h2>Notifications</h2>
+<p>If you turn on morning bounty alerts in the iOS app, reminders are scheduled on your phone itself. No push token or other data is sent to us for them.</p>
 
 <h2>Who we share data with</h2>
 <p>We don't sell your data. We only share it with the services that run the app: Supabase (accounts, database and photo storage), Vercel (hosting) and Anthropic (AI photo checks). Each processes data only on our behalf.</p>
