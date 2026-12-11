@@ -33,7 +33,14 @@
     box-shadow: 0 0 40px rgba(255, 61, 129, .35); transition: transform .15s, filter .15s;
   }
   .cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
-  .ghost { color: var(--muted); font-size: 15px; margin-left: 18px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .cta.big { font-size: 32px; padding: 22px 52px; animation: glow 2.4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 40px rgba(255,61,129,.45); } 50% { box-shadow: 0 0 70px rgba(255,179,71,.75); } }
+  .cta.big { filter: drop-shadow(0 0 18px rgba(255,61,129,.55)); }
+  .ghost { display: inline-block; padding: 14px 22px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(8,7,15,.55); backdrop-filter: blur(6px);
+    color: #fff; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .03em; }
+  .ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .cta-note { margin: 14px 0 0; font-size: 14px; color: rgba(255,255,255,.85); text-shadow: 0 1px 6px rgba(0,0,0,.6); position: relative; }
 
   /* Hero */
   header { position: relative; overflow: hidden; min-height: min(100vh, 860px); display: flex; align-items: center;
@@ -211,7 +218,7 @@
     .hero .phone, .hero .iphone { max-width: 260px; }
     .steps { grid-template-columns: 1fr; }
     .sun { left: 40%; width: 220px; height: 220px; }
-    .ghost { display: block; margin: 16px 0 0; }
+    .cta.big { font-size: 26px; padding: 18px 36px; }
     section { padding: 70px 0; }
   }
 </style>
@@ -225,8 +232,11 @@
       <div class="kicker">THE</div>
       <h1 class="display">Collector</h1>
       <p class="tag">Every car on the street is a catch. <b>Go collect them.</b></p>
-      <a class="cta" href="https://the-collector-bice.vercel.app/">Start collecting</a>
-      <a class="ghost" href="#how">How it works ↓</a>
+      <div class="hero-ctas">
+        <a class="cta big" href="https://the-collector-bice.vercel.app/">Start collecting →</a>
+        <a class="ghost" href="#how">How it works ↓</a>
+      </div>
+      <p class="cta-note">Free · Plays in your phone's browser · iPhone beta on TestFlight</p>
     </div>
     <div class="iphone"><div class="iscreen"><img src="img/home-iphone.jpg" alt="The Collector home screen on iPhone: coastal sunset header, points, cars, garage value, today's bounty and the tab bar"><div class="istatus"><span>9:41</span><span class="isig"><i></i><i></i><i></i><i></i><b></b></span></div><div class="island"></div><div class="ihome"></div></div></div>
   </div>
