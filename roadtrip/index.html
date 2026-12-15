@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holiday Road Trip · The Collector</title>
+<meta name="description" content="Catch 12 car makers before January 4. Snap real cars, The Collector checks the photo is real, and rarer cars score more. Free to play.">
+<meta property="og:title" content="Holiday Road Trip: catch 12 car makers before New Year's">
+<meta property="og:description" content="Snap real cars from the passenger seat, at rest stops and in parking lots. Rarer cars score more.">
+<meta property="og:image" content="https://thecollectorapp.fun/img/roadtrip-home.jpg">
+<meta property="og:url" content="https://thecollectorapp.fun/roadtrip/">
+<meta name="theme-color" content="#14081f">
+<link rel="icon" href="/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700;1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --display: "Barlow Condensed", "Arial Narrow", sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #14081f; }
+.rt { min-height: 100dvh; color: #fff; background: #14081f; user-select: text; -webkit-user-select: text; }
+.rt-hero {
+  background: linear-gradient(180deg, #1c0b34 0%, #3a1250 50%, #6d1b5a 80%, #ff4f6d 100%);
+  padding: calc(env(safe-area-inset-top) + 28px) 22px 36px;
+}
+.rt-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.rt-brand img { width: 36px; height: 36px; border-radius: 9px; }
+.rt-kick { font-family: var(--display); font-style: italic; font-weight: 700; letter-spacing: .16em; color: #ffb347; text-transform: uppercase; font-size: 17px; margin-top: 28px; }
+.rt h1 {
+  font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 56px; line-height: .92; margin: 8px 0 0;
+  background: linear-gradient(180deg, #fff 0%, #ffd1e3 55%, #ff7aa8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.rt-sub { font-size: 17px; line-height: 1.45; color: #ffe3ee; margin: 14px 0 0; }
+.rt-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.rt-btn { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; font-weight: 700; font-size: 17px; text-decoration: none; }
+.rt-primary { background: #fff; color: #14081f; }
+.rt-ghost { border: 2px solid #ffffff55; color: #fff; }
+.rt-hint { font-size: 13px; color: #ffd9e6; opacity: .85; text-align: center; margin-top: 4px; }
+.rt-phone { margin: 28px auto 0; width: 230px; border-radius: 34px; border: 8px solid #0b0b12; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.rt-phone img { width: 100%; display: block; }
+.rt section { padding: 30px 22px; }
+.rt h2 { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 30px; margin: 0; }
+.rt-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.rt-steps li { background: #1f1030; border: 1px solid #ffffff1a; border-radius: 16px; padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
+.rt-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #ff4f6d; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.rt-steps b { display: block; }
+.rt-steps span { color: #c9b8d6; font-size: 15px; line-height: 1.4; }
+.rt-tiers { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.rt-chip { font-weight: 700; font-size: 13px; letter-spacing: .06em; border-radius: 999px; padding: 6px 12px; }
+.rt-foot { padding: 26px 22px calc(env(safe-area-inset-bottom) + 40px); color: #9d8fae; font-size: 13px; text-align: center; }
+.rt-foot a { color: #c9b8d6; }
+@media (min-width: 900px) {
+  .rt-hero { padding: 56px 20vw; }
+  .rt section, .rt-foot { padding-left: 20vw; padding-right: 20vw; }
+}
+.rt-safety { font-size: 13px; font-weight: 700; color: #fff; text-align: center; background: #00000033; border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main class="rt">
+  <div class="rt-hero">
+    <div class="rt-brand"><img src="/img/icon.svg" alt=""> The Collector</div>
+    <div class="rt-kick">Holiday Road Trip · Dec 20 – Jan 4</div>
+    <h1>Catch 12 car makers before New Year's</h1>
+    <p class="rt-sub">Riding shotgun, stretching your legs at a rest stop, or circling the mall lot? Snap the cars you see. The Collector checks the photo is real, and rarer cars score more. Hit 12 makers and earn the Road Trip badge.</p>
+    <div class="rt-ctas">
+      <a class="rt-btn rt-primary" id="primary" href="https://the-collector-bice.vercel.app/">Play on the web</a>
+      <a class="rt-btn rt-ghost" id="secondary" href="https://the-collector-bice.vercel.app/" hidden>Play on the web</a>
+      <div class="rt-hint" id="hint">Free to play in your phone's browser. The app is on its way.</div>
+      <div class="rt-safety">Never play while driving. Passengers and parked cars only.</div>
+    </div>
+    <div class="rt-phone"><img src="/img/roadtrip-home.jpg" alt="The Collector home screen"></div>
+  </div>
+  <section>
+    <h2>How it works</h2>
+    <ol class="rt-steps">
+      <li><div class="rt-n">1</div><div><b>Spot a car</b><span>From the passenger seat, at a rest stop, in the driveway at grandma's.</span></div></li>
+      <li><div class="rt-n">2</div><div><b>Snap it in the app</b><span>Live camera only, so it has to be a car you actually saw.</span></div></li>
+      <li><div class="rt-n">3</div><div><b>Score it</b><span>The Collector names the car and scores it by rarity.</span>
+        <div class="rt-tiers">
+          <span class="rt-chip" style="background:#34d399;color:#062a1c">UNCOMMON +25</span>
+          <span class="rt-chip" style="background:#3b9bff;color:#04172e">RARE +100</span>
+          <span class="rt-chip" style="background:#a855f7;color:#1d0638">EPIC +400</span>
+        </div></div></li>
+      <li><div class="rt-n">4</div><div><b>Race your friends</b><span>Garage, leaderboard, a daily bounty, and the Road Trip badge until January 4.</span></div></li>
+    </ol>
+  </section>
+  <div class="rt-foot">The Collector · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · We record which link brought you here, nothing personal.</div>
+</main>
+<script>
+(function () {
+  // Flip these when each store listing is public. PT = Apple's campaign provider token.
+  var STORE_LIVE = { ios: false, android: false };
+  var PT = "";
+  var APP = "https://the-collector-bice.vercel.app";
+  var LOG = APP + "/api/landing";
+  var APP_STORE_ID = "6845688432", ANDROID_PACKAGE = "app.thecollector.collector";
+
+  function clean(v) { return (v || "").toLowerCase().trim().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64); }
+  var q = new URLSearchParams(location.search);
+  var utm = { source: clean(q.get("utm_source")), medium: clean(q.get("utm_medium")), campaign: clean(q.get("utm_campaign")), content: clean(q.get("utm_content")) };
+  if (!utm.source) utm = null;
+
+  var vid = "";
+  try {
+    vid = localStorage.getItem("collector.vid") || "";
+    if (!vid) { vid = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2); localStorage.setItem("collector.vid", vid); }
+  } catch (e) {}
+
+  var ua = navigator.userAgent;
+  var device = /iPhone|iPad|iPod/i.test(ua) ? "ios" : /Android/i.test(ua) ? "android" : "desktop";
+
+  function utmQuery() {
+    var p = new URLSearchParams();
+    if (utm) {
+      p.set("utm_source", utm.source);
+      if (utm.medium) p.set("utm_medium", utm.medium);
+      if (utm.campaign) p.set("utm_campaign", utm.campaign);
+      if (utm.content) p.set("utm_content", utm.content);
+    }
+    return p;
+  }
+  function webUrl() {
+    var p = utmQuery();
+    if (vid) p.set("vid", vid);
+    var s = p.toString();
+    return APP + "/" + (s ? "?" + s : "");
+  }
+  function appStoreUrl() {
+    var ct = utm ? [utm.source, utm.medium, utm.content].filter(Boolean).join("-").slice(0, 30) : "direct";
+    var p = new URLSearchParams({ ct: ct, mt: "8" });
+    if (PT) p.set("pt", PT);
+    return "https://apps.apple.com/app/apple-store/id" + APP_STORE_ID + "?" + p;
+  }
+  function playUrl() {
+    var p = new URLSearchParams({ id: ANDROID_PACKAGE });
+    var ref = utmQuery().toString();
+    if (ref) p.set("referrer", ref);
+    return "https://play.google.com/store/apps/details?" + p;
+  }
+  function log(event) {
+    var body = JSON.stringify({ event: event, device: device, vid: vid || null, utm: utm });
+    try {
+      // text/plain keeps this a simple cross-origin request (no preflight).
+      if (navigator.sendBeacon && navigator.sendBeacon(LOG, new Blob([body], { type: "text/plain" }))) return;
+    } catch (e) {}
+    fetch(LOG, { method: "POST", body: body, keepalive: true, mode: "no-cors", headers: { "content-type": "text/plain" } }).catch(function () {});
+  }
+
+  var web = { label: "Play on the web", href: webUrl(), event: "tap_web" };
+  var primary = web, secondary = null;
+  if (device === "ios" && STORE_LIVE.ios) { primary = { label: "Download on the App Store", href: appStoreUrl(), event: "tap_appstore" }; secondary = web; }
+  else if (device === "android" && STORE_LIVE.android) { primary = { label: "Get it on Google Play", href: playUrl(), event: "tap_play" }; secondary = web; }
+
+  function wire(el, cta) {
+    el.textContent = cta.label; el.href = cta.href; el.hidden = false;
+    el.addEventListener("click", function () { log(cta.event); });
+  }
+  wire(document.getElementById("primary"), primary);
+  if (secondary) wire(document.getElementById("secondary"), secondary);
+  document.getElementById("hint").textContent =
+    device === "desktop" ? "Open this page on your phone. The camera is the controller."
+    : secondary ? "Free on iPhone, Android and web"
+    : "Free to play in your phone's browser. The app is on its way.";
+
+  // Keep the tags out of the address bar once read, so shared links don't carry them.
+  if (utm) history.replaceState(null, "", location.pathname);
+  log("view");
+})();
+</script>
+</body>
+</html>
