@@ -14,12 +14,31 @@
   .muted { color: #a59fc4; font-size: 15px; }
   a { color: #29e7ff; }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-89ZPCPR4GK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-89ZPCPR4GK');
+  // Count taps on the play / store buttons.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.href, ev = null;
+    if (h.indexOf('the-collector-bice.vercel.app') > -1) ev = 'tap_web';
+    else if (h.indexOf('apps.apple.com') > -1) ev = 'tap_appstore';
+    else if (h.indexOf('play.google.com') > -1) ev = 'tap_play';
+    else if (h.indexOf('testflight.apple.com') > -1) ev = 'tap_testflight';
+    if (ev) gtag('event', ev, { link_url: h, link_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname, transport_type: 'beacon' });
+  });
+</script>
 </head>
 <body>
 <main>
 <p><a href="./">← The Collector</a></p>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated December 14, 2026</p>
+<p class="muted">Last updated December 15, 2026</p>
 
 <p>The Collector is a game where you photograph cars you spot and collect them in a garage. This page explains what the app collects, why, who it is shared with, and how to delete it.</p>
 
@@ -31,7 +50,7 @@
   <li><strong>Reports and blocks:</strong> players you report or block, and the reason you give, so we can review reports and hide blocked players from you.</li>
   <li><strong>Basic technical data</strong> needed to run the service, such as when a photo was taken and server logs.</li>
 </ul>
-<p>We don't collect your location, contacts or advertising identifiers; we don't track you across other apps or websites, and there are no ads.</p>
+<p>The app doesn't collect your location, contacts or advertising identifiers; it doesn't track you across other apps or websites, and there are no ads.</p>
 
 <h2>How photos are handled</h2>
 <p>When you take a photo, it is sent to our server and to our AI provider (Anthropic) to check that it is a real, freshly taken photo of a car, identify the car, and find license plates and faces. Plates and faces are blurred before the photo is saved. Anthropic processes photos to provide this service and does not use them to train its models. Saved photos are stored with a link that isn't listed publicly, and can be seen by other players where the app shows your garage or catches.</p>
@@ -41,6 +60,9 @@
 
 <h2>Notifications</h2>
 <p>If you turn on morning bounty alerts in the iOS app, reminders are scheduled on your phone itself. No push token or other data is sent to us for them.</p>
+
+<h2>This website</h2>
+<p>This website (thecollectorapp.fun) uses Google Analytics to count visits and taps on the play and store buttons. Google Analytics sets cookies and collects information such as the pages you view, the link that brought you here, your device and browser type, and an approximate location (city level) worked out from your IP address. We use it only to see how people find The Collector. You can block these cookies in your browser settings or with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>. The app itself doesn't use Google Analytics.</p>
 
 <h2>Who we share data with</h2>
 <p>We don't sell your data. We only share it with the services that run the app: Supabase (accounts, database and photo storage), Vercel (hosting) and Anthropic (AI photo checks). Each processes data only on our behalf.</p>

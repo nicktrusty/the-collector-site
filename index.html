@@ -218,6 +218,25 @@
     section { padding: 70px 0; }
   }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-89ZPCPR4GK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-89ZPCPR4GK');
+  // Count taps on the play / store buttons.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.href, ev = null;
+    if (h.indexOf('the-collector-bice.vercel.app') > -1) ev = 'tap_web';
+    else if (h.indexOf('apps.apple.com') > -1) ev = 'tap_appstore';
+    else if (h.indexOf('play.google.com') > -1) ev = 'tap_play';
+    else if (h.indexOf('testflight.apple.com') > -1) ev = 'tap_testflight';
+    if (ev) gtag('event', ev, { link_url: h, link_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname, transport_type: 'beacon' });
+  });
+</script>
 </head>
 <body>
 

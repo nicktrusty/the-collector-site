@@ -56,6 +56,25 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
 }
 .rt-safety { font-size: 13px; font-weight: 700; color: #fff; text-align: center; background: #00000033; border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-89ZPCPR4GK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-89ZPCPR4GK');
+  // Count taps on the play / store buttons.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.href, ev = null;
+    if (h.indexOf('the-collector-bice.vercel.app') > -1) ev = 'tap_web';
+    else if (h.indexOf('apps.apple.com') > -1) ev = 'tap_appstore';
+    else if (h.indexOf('play.google.com') > -1) ev = 'tap_play';
+    else if (h.indexOf('testflight.apple.com') > -1) ev = 'tap_testflight';
+    if (ev) gtag('event', ev, { link_url: h, link_text: (a.textContent || '').trim().slice(0, 60), page: location.pathname, transport_type: 'beacon' });
+  });
+</script>
 </head>
 <body>
 <main class="rt">
@@ -86,7 +105,7 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
       <li><div class="rt-n">4</div><div><b>Race your friends</b><span>Garage, leaderboard, a daily bounty, and the Road Trip badge until January 4.</span></div></li>
     </ol>
   </section>
-  <div class="rt-foot">The Collector · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · We record which link brought you here, nothing personal.</div>
+  <div class="rt-foot">The Collector · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · We record which link brought you here and count visits with Google Analytics.</div>
 </main>
 <script>
 (function () {
