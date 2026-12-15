@@ -36,7 +36,12 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
 .rt-btn { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; font-weight: 700; font-size: 17px; text-decoration: none; }
 .rt-primary { background: #fff; color: #14081f; }
 .rt-ghost { border: 2px solid #ffffff55; color: #fff; }
-.rt-hint { font-size: 13px; color: #ffd9e6; opacity: .85; text-align: center; margin-top: 4px; }
+.rt-hint { font-size: 14px; font-weight: 600; color: #fff; text-align: center; margin-top: 4px; background: #00000055; border-radius: 10px; padding: 8px 10px; }
+.rt-appbadge { background: #000; color: #fff; border: 1.5px solid #a6a6a6; gap: 10px; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.rt-appbadge svg { width: 28px; height: 28px; fill: #fff; flex: none; margin-top: -3px; }
+.rt-appbadge span { display: flex; flex-direction: column; line-height: 1; text-align: left; }
+.rt-appbadge small { font-size: 11px; font-weight: 400; margin-bottom: 2px; }
+.rt-appbadge b { font-size: 22px; font-weight: 600; }
 .rt-phone { margin: 28px auto 0; width: 230px; border-radius: 34px; border: 8px solid #0b0b12; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 .rt-phone img { width: 100%; display: block; }
 .rt section { padding: 30px 22px; }
@@ -112,6 +117,7 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   // Flip these when each store listing is public. PT = Apple's campaign provider token.
   var STORE_LIVE = { ios: true, android: false };
   var PT = "";
+  var BADGE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span>';
   var APP = "https://the-collector-bice.vercel.app";
   var LOG = APP + "/api/landing";
   var APP_STORE_ID = "6845688432", ANDROID_PACKAGE = "app.thecollector.collector";
@@ -174,7 +180,9 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   else if (device === "desktop" && STORE_LIVE.ios) { secondary = { label: "Get it on the App Store", href: appStoreUrl(), event: "tap_appstore" }; }
 
   function wire(el, cta) {
-    el.textContent = cta.label; el.href = cta.href; el.hidden = false;
+    if (cta.event === "tap_appstore") { el.innerHTML = BADGE; el.className = "rt-btn rt-appbadge"; el.setAttribute("aria-label", cta.label); }
+    else el.textContent = cta.label;
+    el.href = cta.href; el.hidden = false;
     el.addEventListener("click", function () { log(cta.event); });
   }
   wire(document.getElementById("primary"), primary);

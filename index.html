@@ -40,7 +40,15 @@
   .ghost { display: inline-block; padding: 14px 22px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(8,7,15,.55); backdrop-filter: blur(6px);
     color: #fff; font-family: var(--display); font-style: italic; font-weight: 800; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .03em; }
   .ghost:hover { border-color: var(--cyan); color: var(--cyan); }
-  .cta-note { margin: 14px 0 0; font-size: 14px; color: rgba(255,255,255,.85); text-shadow: 0 1px 6px rgba(0,0,0,.6); position: relative; }
+  .appbadge { display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 24px 0 16px; background: #000; color: #fff; border: 1.5px solid #a6a6a6; border-radius: 14px; text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; box-shadow: 0 10px 34px rgba(0,0,0,.5); transition: transform .15s, border-color .15s; }
+  .appbadge:hover { transform: translateY(-2px); border-color: #fff; }
+  .appbadge svg { width: 32px; height: 32px; fill: #fff; flex: none; margin-top: -3px; }
+  .appbadge span { display: flex; flex-direction: column; line-height: 1; text-align: left; }
+  .appbadge small { font-size: 12.5px; letter-spacing: .02em; margin-bottom: 3px; }
+  .appbadge b { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
+  .cta-note { display: inline-block; margin: 16px 0 0; padding: 9px 16px; border-radius: 999px; background: rgba(8,7,15,.8); backdrop-filter: blur(6px);
+    font-size: 15px; font-weight: 600; color: #fff; text-shadow: none; position: relative; }
 
   /* Hero */
   header { position: relative; overflow: hidden; min-height: min(100vh, 860px); display: flex; align-items: center;
@@ -250,10 +258,10 @@
       <h1 class="display">Collector</h1>
       <p class="tag">Every car on the street is a catch. <b>Go collect them.</b></p>
       <div class="hero-ctas">
-        <a class="cta big" id="getapp" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site">Get it on iPhone →</a>
-        <a class="ghost" href="#how">How it works ↓</a>
+        <a class="appbadge" id="getapp" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+        <a class="ghost" id="webbtn" href="https://the-collector-bice.vercel.app/">Play in your browser</a>
       </div>
-      <p class="cta-note" id="getnote">Free on the App Store · Android coming soon · or <a href="https://the-collector-bice.vercel.app/">play in your browser</a></p>
+      <p class="cta-note" id="getnote">Free on iPhone · Android app coming soon</p>
     </div>
     <div class="iphone"><div class="iscreen"><img src="img/home-iphone.jpg" alt="The Collector home screen on iPhone: coastal sunset header, points, cars, garage value, today's bounty and the tab bar"><div class="istatus"><span>9:41</span><span class="isig"><i></i><i></i><i></i><i></i><b></b></span></div><div class="island"></div><div class="ihome"></div></div></div>
   </div>
@@ -418,7 +426,7 @@
     <h2 class="display">The streets are <span class="hl">open</span></h2>
     <p class="lede">The Collector is free on iPhone. The Android app is on its way; until then, play free in your phone's browser.</p>
     <div class="ios">Now on the App Store</div>
-    <a class="cta" id="getapp2" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site">Get it on iPhone</a>
+    <a class="appbadge" id="getapp2" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
     <p class="alt-web">or <a href="https://the-collector-bice.vercel.app/">play in your browser</a></p>
   </div>
 </section>
@@ -431,13 +439,12 @@
 </footer>
 
 <script>
-  // Android app is still in review: send Android visitors to the browser version.
+  // Android app is still in review: lead Android visitors to the browser version.
   if (/Android/i.test(navigator.userAgent)) {
-    [['getapp', 'Play in your browser →'], ['getapp2', 'Play in your browser']].forEach(function (x) {
-      var a = document.getElementById(x[0]); if (a) { a.href = 'https://the-collector-bice.vercel.app/'; a.textContent = x[1]; }
-    });
+    document.querySelectorAll('.appbadge').forEach(function (e) { e.hidden = true; e.style.display = 'none'; });
+    var w = document.getElementById('webbtn'); if (w) { w.className = 'cta big'; w.textContent = 'Play in your browser →'; }
+    document.querySelectorAll('.alt-web').forEach(function (e) { e.innerHTML = '<a class="cta" href="https://the-collector-bice.vercel.app/">Play in your browser</a>'; });
     var n = document.getElementById('getnote'); if (n) n.textContent = 'Free · Android app coming soon';
-    document.querySelectorAll('.alt-web').forEach(function (e) { e.hidden = true; });
   }
 </script>
 </body>
