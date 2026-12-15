@@ -160,10 +160,7 @@
   .av { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-style: italic; font-weight: 800; color: #120814; }
   .pill.sm, .bchip.sm { font-size: 9px; padding: 1px 7px; border-radius: 999px; color: #0b0a12; font-weight: 700; letter-spacing: .06em; vertical-align: 1px; }
   .rx { display: flex; gap: 6px; margin-top: 6px; } .rx span { background: #1f1c30; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
-  .map { position: relative; height: 150px; margin-top: 14px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); padding: 10px 12px;
     background: linear-gradient(115deg, transparent 47%, #2a2540 47%, #2a2540 50%, transparent 50%), linear-gradient(25deg, transparent 60%, #221e36 60%, #221e36 62%, transparent 62%), linear-gradient(transparent 49%, #1c1930 49%, #1c1930 51%, transparent 51%) 0 0/60px 60px, linear-gradient(90deg, transparent 49%, #1c1930 49%, #1c1930 51%, transparent 51%) 0 0/60px 60px, #0d0b16; }
-  .map i { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--rare); box-shadow: 0 0 0 6px rgba(59,155,255,.25), 0 0 16px var(--rare); }
-  .map i.ep { background: var(--epic); box-shadow: 0 0 0 6px rgba(180,108,255,.25), 0 0 16px var(--epic); } .map i.lg { background: var(--legendary); box-shadow: 0 0 0 6px rgba(245,179,1,.25), 0 0 16px var(--legendary); }
   .iphone { justify-self: center; width: 100%; max-width: 330px; aspect-ratio: 390/844; padding: 12px; border-radius: 58px; position: relative;
     background: linear-gradient(145deg, #3a3746, #15131d 40%, #2b2836); box-shadow: 0 0 0 2px #4a4658, 0 40px 90px rgba(0,0,0,.7), 0 0 80px rgba(255,61,129,.25); }
   .iphone::before, .iphone::after { content: ""; position: absolute; width: 4px; background: #3a3746; border-radius: 2px; }
@@ -381,10 +378,9 @@
   <div class="wrap feature flip">
     <div>
       <h2 class="display">Hunt with your <span class="hl">crew</span></h2>
-      <p class="lede">See what your friends are catching as it happens, and where the good stuff turns up.</p>
+      <p class="lede">See what your friends are catching as it happens.</p>
       <ul>
         <li><b>Friends feed.</b> Every catch from your crew, with 🔥 👀 🏆 reactions.</li>
-        <li><b>Rare sightings map.</b> Opt in and your rare-or-better catches show up at neighborhood level, never your exact spot.</li>
         <li><b>Your profile.</b> Pick your player name, track career stats and manage privacy.</li>
       </ul>
     </div>
@@ -393,7 +389,6 @@
       <div class="fitem"><span class="av" style="background:linear-gradient(135deg,#ff3d81,#ffb347)">G</span><div><b>GT3Gabi</b> caught a <b>Ferrari Roma</b> <span class="pill sm" style="background:var(--rare)">RARE</span><div class="rx"><span>🔥 4</span><span>👀 2</span><span>🏆 1</span></div></div></div>
       <div class="fitem"><span class="av" style="background:linear-gradient(135deg,#29e7ff,#b46cff)">M</span><div><b>MidtownSpotter</b> completed <b>Pony Cars</b> <span class="bpay">+200</span><div class="rx"><span>🔥 6</span><span>🏆 3</span></div></div></div>
       <div class="fitem"><span class="av" style="background:linear-gradient(135deg,#3ecf8e,#29e7ff)">R</span><div><b>RoadRunnerRay</b> caught a <b>Ford Mustang</b> <span class="bchip sm">◎ BOUNTY</span><div class="rx"><span>👀 1</span></div></div></div>
-      <div class="map"><div class="dlabel">Rare sightings nearby</div><i style="left:22%;top:38%" class="ep"></i><i style="left:61%;top:30%"></i><i style="left:47%;top:66%" class="lg"></i><i style="left:78%;top:58%"></i></div>
     </div>
   </div>
 </section>
