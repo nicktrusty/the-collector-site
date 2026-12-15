@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Holiday Road Trip · The Collector</title>
-<meta name="description" content="Catch 12 car makers before January 4. Snap real cars, The Collector checks the photo is real, and rarer cars score more. Free to play.">
+<meta name="description" content="Catch 12 car makers before January 4. The road trip game for passengers: snap real cars, and rarity comes from real production numbers. Free, with no card limit and no subscription.">
 <meta property="og:title" content="Holiday Road Trip: catch 12 car makers before New Year's">
-<meta property="og:description" content="Snap real cars from the passenger seat, at rest stops and in parking lots. Rarer cars score more.">
+<meta property="og:description" content="Snap real cars from the passenger seat, at rest stops and in parking lots. Real rarity, free, no subscription.">
 <meta property="og:image" content="https://thecollectorapp.fun/img/roadtrip-home.jpg">
 <meta property="og:url" content="https://thecollectorapp.fun/roadtrip/">
 <meta name="theme-color" content="#14081f">
@@ -59,6 +59,9 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   .rt-hero { padding: 56px 20vw; }
   .rt section, .rt-foot { padding-left: 20vw; padding-right: 20vw; }
 }
+.rt-pre { font-weight: 700; font-size: 15px; letter-spacing: .04em; color: #ffd9e6; margin-top: 6px; }
+.rt-brand { font-size: 20px; }
+.rt-brand img { width: 52px !important; height: 52px !important; border-radius: 12px !important; }
 .rt-safety { font-size: 13px; font-weight: 700; color: #fff; text-align: center; background: #00000033; border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
 </style>
 <!-- Google Analytics -->
@@ -84,10 +87,11 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
 <body>
 <main class="rt">
   <div class="rt-hero">
-    <div class="rt-brand"><img src="/img/icon.svg" alt=""> The Collector</div>
+    <div class="rt-brand"><img src="/img/app-icon.png" alt="The Collector app icon"> The Collector</div>
     <div class="rt-kick">Holiday Road Trip · Dec 20 – Jan 4</div>
+    <div class="rt-pre">The road trip game for passengers</div>
     <h1>Catch 12 car makers before New Year's</h1>
-    <p class="rt-sub">Riding shotgun, stretching your legs at a rest stop, or circling the mall lot? Snap the cars you see. The Collector checks the photo is real, and rarer cars score more. Hit 12 makers and earn the Road Trip badge.</p>
+    <p class="rt-sub">Riding shotgun, stretching your legs at a rest stop, or circling the mall lot? Snap the cars you see. Rarity comes from real production numbers, so a rare find scores big. Hit 12 makers and earn the Road Trip badge.</p>
     <div class="rt-ctas">
       <a class="rt-btn rt-primary" id="primary" href="https://the-collector-bice.vercel.app/">Play on the web</a>
       <a class="rt-btn rt-ghost" id="secondary" href="https://the-collector-bice.vercel.app/" hidden>Play on the web</a>
@@ -100,14 +104,14 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
     <h2>How it works</h2>
     <ol class="rt-steps">
       <li><div class="rt-n">1</div><div><b>Spot a car</b><span>From the passenger seat, at a rest stop, in the driveway at grandma's.</span></div></li>
-      <li><div class="rt-n">2</div><div><b>Snap it in the app</b><span>Live camera only, so it has to be a car you actually saw.</span></div></li>
-      <li><div class="rt-n">3</div><div><b>Score it</b><span>The Collector names the car and scores it by rarity.</span>
+      <li><div class="rt-n">2</div><div><b>Snap it in the app</b><span>Live photos only, so every catch is real.</span></div></li>
+      <li><div class="rt-n">3</div><div><b>Score it</b><span>The Collector names the car and scores its rarity from how many were built and what it's worth.</span>
         <div class="rt-tiers">
           <span class="rt-chip" style="background:#34d399;color:#062a1c">UNCOMMON +25</span>
           <span class="rt-chip" style="background:#3b9bff;color:#04172e">RARE +100</span>
           <span class="rt-chip" style="background:#a855f7;color:#1d0638">EPIC +400</span>
         </div></div></li>
-      <li><div class="rt-n">4</div><div><b>Race your friends</b><span>Garage, leaderboard, a daily bounty, and the Road Trip badge until January 4.</span></div></li>
+      <li><div class="rt-n">4</div><div><b>Race your friends</b><span>A leaderboard, a daily bounty, and the Road Trip badge until January 4. Free, with no card limit and no subscription.</span></div></li>
     </ol>
   </section>
   <div class="rt-foot">The Collector · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · We record which link brought you here and count visits with Google Analytics.</div>
@@ -189,7 +193,7 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   if (secondary) wire(document.getElementById("secondary"), secondary);
   document.getElementById("hint").textContent =
     device === "desktop" ? "Open this page on your phone. The camera is the controller."
-    : device === "ios" && secondary ? "Free on the App Store. Or play right in your browser."
+    : device === "ios" && secondary ? "Free on the App Store. No card limit, no subscription."
     : secondary ? "Free on the store. Or play right in your browser."
     : "Free to play in your phone's browser. The Android app is on its way.";
 

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Collector: catch real cars in the wild</title>
-<meta name="description" content="Spot a car on the street, snap it, and add it to your garage. The Collector checks the photo is real and yours, names the car, and scores its rarity. Climb the leaderboard.">
+<meta name="description" content="Free car spotting with no card limit and no subscription. Snap real cars, and The Collector scores their rarity from real production numbers and value. Holiday Road Trip event Dec 20 to Jan 4.">
 <meta property="og:title" content="The Collector">
-<meta property="og:description" content="Catch real cars in the wild. Snap it, collect it, climb the board.">
+<meta property="og:description" content="Free car spotting. No card limit, no subscription. Rarity from real production numbers.">
 <meta property="og:image" content="img/home-iphone.jpg">
 <meta name="theme-color" content="#08070f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,6 +71,10 @@
     background-image: linear-gradient(rgba(41,231,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,61,129,.35) 1px, transparent 1px);
     background-size: 60px 30px; transform: perspective(300px) rotateX(55deg); transform-origin: top; opacity: .5; }
   .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; padding: 60px 24px; }
+  .brandrow { display: flex; align-items: center; gap: 18px; }
+  .appicon { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 0 34px rgba(255,79,157,.45); }
+  .event-chip { display: inline-block; margin: 18px 0 0; padding: 10px 18px; border-radius: 12px; background: rgba(8,7,15,.85); backdrop-filter: blur(6px); border: 1.5px solid rgba(255,179,71,.6); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .event-chip b { color: var(--accent-2); }
   .kicker { font-family: var(--display); font-style: italic; font-weight: 800; color: var(--accent-2); letter-spacing: .35em; font-size: 28px; }
   h1 { margin: 0; font-size: clamp(72px, 11vw, 150px);
     background: linear-gradient(180deg, #fff 20%, #ffc4dd 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -254,14 +258,15 @@
   <div class="sun"></div><div class="skyline"></div><div class="grid"></div>
   <div class="wrap hero">
     <div>
-      <div class="kicker">THE</div>
+      <div class="brandrow"><img class="appicon" src="img/app-icon.png" alt="The Collector app icon"><div class="kicker">THE</div></div>
       <h1 class="display">Collector</h1>
-      <p class="tag">Every car on the street is a catch. <b>Go collect them.</b></p>
+      <p class="tag">Free car spotting. <b>No card limit, no subscription.</b></p>
       <div class="hero-ctas">
         <a class="appbadge" id="getapp" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
         <a class="ghost" id="webbtn" href="https://the-collector-bice.vercel.app/">Play in your browser</a>
       </div>
-      <p class="cta-note" id="getnote">Free on iPhone · Android app coming soon</p>
+      <p class="cta-note" id="getnote">Free on iPhone · Android app coming soon</p><br>
+      <a class="event-chip" href="roadtrip/"><b>Holiday Road Trip</b> · Dec 20 to Jan 4 · catch 12 makers, earn the badge →</a>
     </div>
     <div class="iphone"><div class="iscreen"><img src="img/home-iphone.jpg" alt="The Collector home screen on iPhone: coastal sunset header, points, cars, garage value, today's bounty and the tab bar"><div class="istatus"><span>9:41</span><span class="isig"><i></i><i></i><i></i><i></i><b></b></span></div><div class="island"></div><div class="ihome"></div></div></div>
   </div>
@@ -270,12 +275,12 @@
 <section id="how">
   <div class="wrap">
     <h2 class="display">Spot it. Snap it. <span class="hl">Own it.</span></h2>
-    <p class="lede">The Collector turns every drive, walk and parking lot into a hunt. Real cars, real streets, your camera.</p>
+    <p class="lede">Free to play, with no card limit and no subscription. Every walk, rest stop and parking lot is a hunt, and rarity comes from the real world: how many were built and what they're worth.</p>
     <div class="steps">
       <div class="step"><div><div class="n">01</div><h3>Hunt</h3><p>See something good? Tap Hunt, pinch or tap 2x/3x to zoom, and take the shot live.</p></div></div>
-      <div class="step"><div><div class="n">02</div><h3>Verify</h3><p>The Collector checks it's a real car in front of you, then names the make and model.</p></div></div>
-      <div class="step"><div><div class="n">03</div><h3>Reveal</h3><p>The payoff: rarity, points, value and any bounty bonus, revealed one beat at a time.</p></div></div>
-      <div class="step"><div><div class="n">04</div><h3>Collect</h3><p>It lands in your garage, levels up its maker badge and moves you up the board.</p></div></div>
+      <div class="step"><div><div class="n">02</div><h3>Identify</h3><p>The Collector names the make, model and generation. Live photos only, so every catch is real.</p></div></div>
+      <div class="step"><div><div class="n">03</div><h3>Reveal</h3><p>Real rarity, from production numbers, value and age. Then points and any bounty bonus, one beat at a time.</p></div></div>
+      <div class="step"><div><div class="n">04</div><h3>Collect</h3><p>It joins your collection, levels up its maker badge and moves you up the board. No limit on how many you keep.</p></div></div>
     </div>
   </div>
 </section>
