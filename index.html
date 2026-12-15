@@ -123,6 +123,8 @@
   .bhint { text-align: center; color: var(--muted); font-size: 12px; margin-top: 12px; }
   .ios { display: inline-block; margin: 0 0 28px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--cyan); font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
   .final .cta { display: table; margin: 0 auto; }
+  .alt-web { margin: 14px 0 0; font-size: 15px; color: rgba(255,255,255,.75); }
+  .alt-web a, .cta-note a { color: var(--cyan); }
   .tcard-wrap { justify-self: center; width: 100%; max-width: 340px; perspective: 1400px; }
   .tcard { position: relative; display: block; width: 100%; height: 560px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
   .tcard.flipped { transform: rotateY(180deg); }
@@ -248,10 +250,10 @@
       <h1 class="display">Collector</h1>
       <p class="tag">Every car on the street is a catch. <b>Go collect them.</b></p>
       <div class="hero-ctas">
-        <a class="cta big" href="https://the-collector-bice.vercel.app/">Start collecting →</a>
+        <a class="cta big" id="getapp" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site">Get it on iPhone →</a>
         <a class="ghost" href="#how">How it works ↓</a>
       </div>
-      <p class="cta-note">Free · Plays in your phone's browser · iPhone beta on TestFlight</p>
+      <p class="cta-note" id="getnote">Free on the App Store · Android coming soon · or <a href="https://the-collector-bice.vercel.app/">play in your browser</a></p>
     </div>
     <div class="iphone"><div class="iscreen"><img src="img/home-iphone.jpg" alt="The Collector home screen on iPhone: coastal sunset header, points, cars, garage value, today's bounty and the tab bar"><div class="istatus"><span>9:41</span><span class="isig"><i></i><i></i><i></i><i></i><b></b></span></div><div class="island"></div><div class="ihome"></div></div></div>
   </div>
@@ -414,9 +416,10 @@
 <section class="final">
   <div class="wrap">
     <h2 class="display">The streets are <span class="hl">open</span></h2>
-    <p class="lede">The Collector is in early testing. Play free in your phone's browser today, on your laptop, or on iPhone through the TestFlight beta.</p>
-    <div class="ios">iPhone beta now on TestFlight</div>
-    <a class="cta" href="https://the-collector-bice.vercel.app/">Create your account</a>
+    <p class="lede">The Collector is free on iPhone. The Android app is on its way; until then, play free in your phone's browser.</p>
+    <div class="ios">Now on the App Store</div>
+    <a class="cta" id="getapp2" href="https://apps.apple.com/app/apple-store/id6845688432?mt=8&amp;ct=site">Get it on iPhone</a>
+    <p class="alt-web">or <a href="https://the-collector-bice.vercel.app/">play in your browser</a></p>
   </div>
 </section>
 
@@ -427,5 +430,15 @@
   </div>
 </footer>
 
+<script>
+  // Android app is still in review: send Android visitors to the browser version.
+  if (/Android/i.test(navigator.userAgent)) {
+    [['getapp', 'Play in your browser →'], ['getapp2', 'Play in your browser']].forEach(function (x) {
+      var a = document.getElementById(x[0]); if (a) { a.href = 'https://the-collector-bice.vercel.app/'; a.textContent = x[1]; }
+    });
+    var n = document.getElementById('getnote'); if (n) n.textContent = 'Free · Android app coming soon';
+    document.querySelectorAll('.alt-web').forEach(function (e) { e.hidden = true; });
+  }
+</script>
 </body>
 </html>

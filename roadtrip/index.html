@@ -110,7 +110,7 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
 <script>
 (function () {
   // Flip these when each store listing is public. PT = Apple's campaign provider token.
-  var STORE_LIVE = { ios: false, android: false };
+  var STORE_LIVE = { ios: true, android: false };
   var PT = "";
   var APP = "https://the-collector-bice.vercel.app";
   var LOG = APP + "/api/landing";
@@ -171,6 +171,7 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   var primary = web, secondary = null;
   if (device === "ios" && STORE_LIVE.ios) { primary = { label: "Download on the App Store", href: appStoreUrl(), event: "tap_appstore" }; secondary = web; }
   else if (device === "android" && STORE_LIVE.android) { primary = { label: "Get it on Google Play", href: playUrl(), event: "tap_play" }; secondary = web; }
+  else if (device === "desktop" && STORE_LIVE.ios) { secondary = { label: "Get it on the App Store", href: appStoreUrl(), event: "tap_appstore" }; }
 
   function wire(el, cta) {
     el.textContent = cta.label; el.href = cta.href; el.hidden = false;
@@ -180,8 +181,9 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   if (secondary) wire(document.getElementById("secondary"), secondary);
   document.getElementById("hint").textContent =
     device === "desktop" ? "Open this page on your phone. The camera is the controller."
-    : secondary ? "Free on iPhone, Android and web"
-    : "Free to play in your phone's browser. The app is on its way.";
+    : device === "ios" && secondary ? "Free on the App Store. Or play right in your browser."
+    : secondary ? "Free on the store. Or play right in your browser."
+    : "Free to play in your phone's browser. The Android app is on its way.";
 
   // Keep the tags out of the address bar once read, so shared links don't carry them.
   if (utm) history.replaceState(null, "", location.pathname);
