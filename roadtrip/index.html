@@ -95,6 +95,7 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
     <div class="rt-ctas">
       <a class="rt-btn rt-primary" id="primary" href="https://the-collector-bice.vercel.app/">Play on the web</a>
       <a class="rt-btn rt-ghost" id="secondary" href="https://the-collector-bice.vercel.app/" hidden>Play on the web</a>
+      <a class="rt-btn rt-ghost" id="tertiary" href="https://the-collector-bice.vercel.app/" hidden>Get it on Google Play</a>
       <div class="rt-hint" id="hint">Free to play in your phone's browser. The app is on its way.</div>
       <div class="rt-safety">Never play while driving. Passengers and parked cars only.</div>
     </div>
@@ -119,9 +120,10 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
 <script>
 (function () {
   // Flip these when each store listing is public. PT = Apple's campaign provider token.
-  var STORE_LIVE = { ios: true, android: false };
+  var STORE_LIVE = { ios: true, android: true };
   var PT = "";
   var BADGE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span>';
+  var PLAY_BADGE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 11.6 3.6 21.4c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="M16.8 8.2 13.4 11.6l3.4 3.4 3.9-2.2c1-.6 1-1.9 0-2.4z"/><path fill="#4285f4" d="M3.6 21.4 13.4 11.6l3.4 3.4L5.2 21.6c-.6.3-1.2.2-1.6-.2z"/><path fill="#ea4335" d="M3.6 1.8c.4-.4 1-.5 1.6-.2l11.6 6.6-3.4 3.4z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span>';
   var APP = "https://the-collector-bice.vercel.app";
   var LOG = APP + "/api/landing";
   var APP_STORE_ID = "6845688432", ANDROID_PACKAGE = "app.thecollector.collector";
@@ -182,18 +184,22 @@ body { margin: 0; font: 17px/1.5 Inter, system-ui, sans-serif; background: #1408
   if (device === "ios" && STORE_LIVE.ios) { primary = { label: "Download on the App Store", href: appStoreUrl(), event: "tap_appstore" }; secondary = web; }
   else if (device === "android" && STORE_LIVE.android) { primary = { label: "Get it on Google Play", href: playUrl(), event: "tap_play" }; secondary = web; }
   else if (device === "desktop" && STORE_LIVE.ios) { secondary = { label: "Get it on the App Store", href: appStoreUrl(), event: "tap_appstore" }; }
+  var tertiary = (device === "desktop" && STORE_LIVE.android) ? { label: "Get it on Google Play", href: playUrl(), event: "tap_play" } : null;
 
   function wire(el, cta) {
     if (cta.event === "tap_appstore") { el.innerHTML = BADGE; el.className = "rt-btn rt-appbadge"; el.setAttribute("aria-label", cta.label); }
+    else if (cta.event === "tap_play") { el.innerHTML = PLAY_BADGE; el.className = "rt-btn rt-appbadge rt-playbadge"; el.setAttribute("aria-label", cta.label); }
     else el.textContent = cta.label;
     el.href = cta.href; el.hidden = false;
     el.addEventListener("click", function () { log(cta.event); });
   }
   wire(document.getElementById("primary"), primary);
   if (secondary) wire(document.getElementById("secondary"), secondary);
+  if (tertiary) wire(document.getElementById("tertiary"), tertiary);
   document.getElementById("hint").textContent =
     device === "desktop" ? "Open this page on your phone. The camera is the controller."
     : device === "ios" && secondary ? "Free on the App Store. No card limit, no subscription."
+    : device === "android" && secondary ? "Free on Google Play. No card limit, no subscription."
     : secondary ? "Free on the store. Or play right in your browser."
     : "Free to play in your phone's browser. The Android app is on its way.";
 
