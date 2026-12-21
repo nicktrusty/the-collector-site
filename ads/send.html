@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>send</title></head>
+<body>sending…
+<script>
+(async () => {
+  const name = new URLSearchParams(location.search).get('f');
+  if (!/^[\w.-]+\.(png|jpg)$/.test(name || '') || !window.opener) { document.body.textContent = 'nothing to do'; return; }
+  const b = await (await fetch(name)).blob();
+  window.opener.postMessage({ collectorAd: name, blob: b }, '*');
+  document.body.textContent = 'sent ' + name + ' (' + b.size + ' bytes)';
+})();
+</script></body></html>
